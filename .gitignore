@@ -1,0 +1,153 @@
+# .gitignore for KrishiDrishti AI
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# PyTorch
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# ONNX
+*.onnx
+
+# Data
+data/raw/*
+data/train/*
+data/val/*
+data/test/*
+!data/.gitkeep
+
+# Model Weights
+weights/*
+!weights/.gitkeep
+checkpoints/
+*.h5
+
+# Logs
+logs/
+*.log
+tensorboard/
+wandb/
+mlruns/
+
+# Reports
+reports/*.pdf
+reports/*.png
+reports/*.jpg
+reports/*.json
+!reports/.gitkeep
+
+# Feedback
+feedback/*.json
+feedback/*.csv
+!feedback/.gitkeep
+
+# Temporary Files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Coverage
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Docker
+*.dockerfile
+docker-compose.override.yml
+Dockerfile
+docker-compose.yml
+
+# Optional deployment/export utilities (removed in simplified setup)
+deployment/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated model artifacts and evaluation outputs
+checkpoints/
+evaluation_results/
+
+# Compiled
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# Package Files
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Documentation Build
+docs/_build/
+site/

@@ -1,0 +1,232 @@
+# KrishiDrishti AI - Configuration File
+# This file contains all configurable parameters for the system
+
+# ==================== Model Configuration ====================
+model_name: "vit_base_patch16_224"  # timm model name
+num_classes: 15                      # Number of disease classes (auto-detected from dataset)
+image_size: 224                      # Input image size
+pretrained: true                     # Use pretrained weights
+
+# ==================== Training Configuration ====================
+# Stage 1: Linear Probing (Freeze backbone)
+epochs_stage1: 10
+learning_rate_stage1: 0.0003
+weight_decay_stage1: 0.01
+freeze_backbone_stage1: true
+
+# Stage 2: Fine-tuning (Unfreeze backbone)
+epochs_stage2: 20
+learning_rate_stage2_backbone: 0.00001
+learning_rate_stage2_head: 0.0001
+weight_decay_stage2: 0.01
+freeze_backbone_stage2: false
+
+# General Training Parameters
+batch_size: 32
+num_workers: 4
+pin_memory: true
+device: "cuda"  # Options: "cuda", "cpu", "mps"
+seed: 42
+
+# Optimization
+optimizer: "adamw"  # Options: "adamw", "adam", "sgd"
+scheduler: "cosine"  # Options: "cosine", "step", "plateau"
+warmup_epochs: 3
+min_lr: 0.000001
+
+# Regularization
+label_smoothing: 0.1
+dropout: 0.1
+weight_decay: 0.01
+gradient_clip_norm: 1.0
+
+# Early Stopping
+early_stopping_patience: 7
+early_stopping_delta: 0.001
+
+# ==================== Data Augmentation ====================
+# Training Augmentations
+use_mixup: true
+mixup_alpha: 0.2
+use_cutmix: true
+cutmix_alpha: 0.2
+use_random_erasing: true
+random_erasing_prob: 0.25
+
+# Color Augmentations
+color_jitter_brightness: 0.2
+color_jitter_contrast: 0.2
+color_jitter_saturation: 0.2
+color_jitter_hue: 0.1
+
+# Geometric Augmentations
+rotation_degrees: 15
+horizontal_flip_prob: 0.5
+vertical_flip_prob: 0.3
+
+# Test-Time Augmentation
+use_tta: true
+tta_num_augmentations: 5
+
+# ==================== Preprocessing ====================
+# Validation
+check_image_quality: true
+blur_threshold: 100.0
+brightness_min: 20
+brightness_max: 245
+
+# Enhancement
+use_clahe: true
+clahe_clip_limit: 2.0
+clahe_grid_size: 8
+
+# Background Removal
+remove_background: false
+background_method: "threshold"  # Options: "threshold", "grabcut"
+
+# Normalization (ImageNet stats)
+normalize_mean: [0.485, 0.456, 0.406]
+normalize_std: [0.229, 0.224, 0.225]
+
+# ==================== Inference Configuration ====================
+confidence_threshold: 0.5
+enable_attention_maps: true
+attention_layer_index: -1  # -1 for last layer
+generate_heatmap_overlay: true
+severity_estimation_method: "multi_factor"  # Options: "multi_factor", "attention_based"
+
+# ==================== Severity Thresholds ====================
+severity_levels:
+  mild: [0.0, 0.33]
+  moderate: [0.33, 0.66]
+  severe: [0.66, 0.85]
+  critical: [0.85, 1.0]
+
+# ==================== Path Configuration ====================
+# Data Paths
+data_dir: "./data"
+train_dir: "./data/train"
+val_dir: "./data/val"
+test_dir: "./data/test"
+
+# Model Paths
+model_path: "./weights/best_model.pth"
+checkpoint_dir: "./weights/checkpoints"
+onnx_model_path: "./weights/model.onnx"
+
+# Output Paths
+log_dir: "./logs"
+report_dir: "./reports"
+feedback_dir: "./feedback"
+attention_map_dir: "./reports/attention_maps"
+
+# ==================== API Configuration ====================
+api_host: "0.0.0.0"
+api_port: 8000
+api_workers: 4
+api_reload: false
+api_log_level: "info"  # Options: "debug", "info", "warning", "error"
+
+# Timeouts
+api_timeout_predict: 30  # seconds
+api_timeout_upload: 60   # seconds
+api_max_upload_size: 10  # MB
+
+# ==================== Frontend Configuration ====================
+streamlit_host: "0.0.0.0"
+streamlit_port: 8501
+streamlit_theme: "light"  # Options: "light", "dark"
+
+# ==================== Logging Configuration ====================
+log_level: "INFO"  # Options: "DEBUG", "INFO", "WARNING", "ERROR"
+log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+save_logs_to_file: true
+log_file: "./logs/krishidrishti.log"
+
+# Experiment Tracking
+use_tensorboard: true
+tensorboard_log_dir: "./logs/tensorboard"
+use_wandb: false
+wandb_project: "krishidrishti-ai"
+wandb_entity: "your-username"
+
+# ==================== Report Generation ====================
+# PDF Reports
+pdf_page_size: "A4"
+pdf_font_name: "Helvetica"
+pdf_include_attention_maps: true
+pdf_include_treatment_details: true
+
+# JSON Reports
+json_pretty_print: true
+json_include_all_predictions: true
+
+# ==================== Feedback System ====================
+feedback_storage: "json"  # Options: "json", "csv", "database"
+feedback_auto_analyze: true
+feedback_analysis_interval: 100  # Analyze every N feedbacks
+
+# ==================== Deployment Configuration ====================
+# ONNX Export
+onnx_opset_version: 12
+onnx_dynamic_axes: true
+onnx_simplify: true
+
+# Optimization
+quantization: false
+quantization_dtype: "int8"  # Options: "int8", "float16"
+pruning: false
+pruning_ratio: 0.3
+
+# ==================== Disease Classes ====================
+# Define your disease classes here
+disease_classes:
+  0: "Healthy"
+  1: "Tomato_Early_Blight"
+  2: "Tomato_Late_Blight"
+  3: "Tomato_Leaf_Mold"
+  4: "Tomato_Septoria_Leaf_Spot"
+  5: "Tomato_Spider_Mites"
+  6: "Tomato_Target_Spot"
+  7: "Tomato_Yellow_Leaf_Curl_Virus"
+  8: "Tomato_Mosaic_Virus"
+  9: "Potato_Early_Blight"
+  10: "Potato_Late_Blight"
+  11: "Pepper_Bell_Bacterial_Spot"
+  12: "Pepper_Bell_Healthy"
+  13: "Corn_Common_Rust"
+  14: "Corn_Gray_Leaf_Spot"
+
+# ==================== Performance Configuration ====================
+# Memory Management
+max_memory_gb: 8
+cache_preprocessed_images: false
+prefetch_factor: 2
+
+# Multi-GPU Training
+distributed: false
+world_size: 1
+rank: 0
+dist_backend: "nccl"  # Options: "nccl", "gloo"
+
+# Mixed Precision Training
+use_amp: true  # Automatic Mixed Precision
+amp_opt_level: "O1"  # Options: "O0", "O1", "O2", "O3"
+
+# ==================== Monitoring & Alerts ====================
+# Performance Monitoring
+monitor_gpu_usage: true
+monitor_memory_usage: true
+alert_on_high_memory: true
+memory_threshold: 0.9  # 90%
+
+# Model Performance
+alert_on_low_confidence: false
+low_confidence_threshold: 0.3
+
+# ==================== Custom Hyperparameters ====================
+# Add your custom parameters here
+custom:
+  experiment_name: "vit_base_experiment"
+  notes: "Production model with two-stage training"
+  tags: ["vision-transformer", "plant-disease", "production"]
